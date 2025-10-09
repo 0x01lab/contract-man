@@ -19,6 +19,7 @@
 - Two-space indentation, semicolons, and double quotes in JSX to match existing files.
 - Component files use PascalCase (`ContractList.tsx`); utilities and hooks use camelCase (`useContracts.ts`).
 - Tailwind utility classes are encouraged; combine conditional classes with `cn(...)`.
+- Favor splitting large views into granular components and colocate each component in its own file to keep implementations focused and readable.
 - Run `pnpm lint` before commits; no auto-formatter is configured yet.
 
 ## Testing Guidelines
