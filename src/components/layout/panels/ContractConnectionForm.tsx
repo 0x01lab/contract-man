@@ -8,7 +8,11 @@ import { useContractStore, useNetworkStore } from "@/stores";
 
 type FormStatus = "idle" | "submitting";
 
-export function ContractConnectionForm() {
+export function ContractConnectionForm({
+  onManualUpload,
+}: {
+  onManualUpload: () => void;
+}) {
   const activeChain = useNetworkStore((state) =>
     state.chains.find((item) => item.id === state.activeChainId)
   );
@@ -30,16 +34,18 @@ export function ContractConnectionForm() {
     setFormError(undefined);
 
     if (!activeChain) {
-      setFormError("请选择要连接的链网络");
+      setFormError("Select a network before connecting.");
       return;
     }
     const value = address.trim();
     if (!value) {
-      setFormError("请输入合约地址");
+      setFormError("Enter a contract address or program ID.");
       return;
     }
     if (activeChain.kind === "EVM" && !isValidEvmAddress(value)) {
-      setFormError("请输入有效的 EVM 合约地址（0x 开头的 42 个字符）");
+      setFormError(
+        "Enter a valid EVM address (0x followed by 40 hex characters)."
+      );
       return;
     }
 
@@ -55,22 +61,26 @@ export function ContractConnectionForm() {
       await fetchInterface();
     } catch (error) {
       setFormError(
-        error instanceof Error ? error.message : "合约接口获取失败"
+        error instanceof Error
+          ? error.message
+          : "Failed to load contract interface."
       );
     } finally {
       setStatus("idle");
     }
   };
 
-  const handleManualUploadClick = () => {
-    setFormError("手动上传 ABI/IDL 功能即将上线");
-  };
-
   return (
-    <form className="space-y-3 rounded-lg border border-border/70 bg-background/70 p-4" onSubmit={handleSubmit}>
+    <form
+      className="space-y-3 rounded-lg border border-border/70 bg-background/70 p-4"
+      onSubmit={handleSubmit}
+    >
       <div className="space-y-1.5">
-        <label htmlFor="contract-address" className="text-xs font-medium text-muted-foreground">
-          合约地址 / Program ID
+        <label
+          htmlFor="contract-address"
+          className="text-xs font-medium text-muted-foreground"
+        >
+          Contract address / Program ID
         </label>
         <input
           id="contract-address"
@@ -86,27 +96,27 @@ export function ContractConnectionForm() {
           {isLoading ? (
             <>
               <Loader2 className="size-4 animate-spin" />
-              解析中...
+              Fetching...
             </>
           ) : (
-            "加载接口"
+            "Load interface"
           )}
         </Button>
         <Button
           type="button"
           size="sm"
           variant="ghost"
-          onClick={handleManualUploadClick}
+          onClick={onManualUpload}
         >
           <Upload className="size-4" />
-          手动上传
+          Manual upload
         </Button>
         {activeChain ? (
           <p className="text-xs text-muted-foreground">
-            当前链：{activeChain.name} · {activeChain.kind}
+            Network: {activeChain.name} · {activeChain.kind}
           </p>
         ) : (
-          <p className="text-xs text-destructive">请选择链网络后再连接</p>
+          <p className="text-xs text-destructive">Select a network to continue.</p>
         )}
       </div>
       {(formError ?? contractError) ? (

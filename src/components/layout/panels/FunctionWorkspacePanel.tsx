@@ -4,6 +4,7 @@ import {
   PanelContainer,
   PlaceholderCard,
 } from "@/components/layout/panels/PanelScaffold";
+import { FunctionList } from "@/components/layout/panels/FunctionList";
 import { FunctionSummaryCard } from "@/components/layout/panels/FunctionSummaryCard";
 import { useContractStore, useHistoryStore } from "@/stores";
 
@@ -46,6 +47,7 @@ export function FunctionWorkspacePanel() {
             writeCount={interfaceSummary.writeCount ?? 0}
           />
         ) : null}
+        <FunctionList />
         <PlaceholderCard
           title={contract ? "Ready when you are" : "Select a function to begin"}
           lines={lines}

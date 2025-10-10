@@ -2,6 +2,17 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Configuration
+
+Set an Etherscan API key before using the contract explorer features:
+
+```bash
+cp .env.example .env.local # if you keep env files versioned
+echo "VITE_ETHERSCAN_API_KEY=your-etherscan-v2-key" >> .env.local
+```
+
+Restart the dev server after updating the environment. Etherscan has deprecated the V1 endpoints; the new [V2 API requires a valid key sent with every request](https://docs.etherscan.io/etherscan-v2/v2-quickstart).
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh

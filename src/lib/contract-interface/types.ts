@@ -11,6 +11,8 @@ export type ExplorerApiConfig = {
   baseUrl: string;
   moduleParam?: string;
   actionParam?: string;
+  chainIdQueryParam?: string;
+  requireApiKey?: boolean;
   apiKey?: string;
   rateLimitPerSecond?: number;
 };

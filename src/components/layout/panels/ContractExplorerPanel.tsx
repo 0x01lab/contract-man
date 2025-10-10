@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 import { Archive, Network } from "lucide-react";
 
 import {
@@ -5,12 +7,14 @@ import {
   EmptyState,
 } from "@/components/layout/panels/PanelScaffold";
 import { ContractConnectionForm } from "@/components/layout/panels/ContractConnectionForm";
+import { ManualInterfaceDialog } from "@/components/layout/panels/ManualInterfaceDialog";
 import { statusBadgeClass, shortenAddress } from "@/components/layout/utils";
 import { cn } from "@/lib/utils";
 import { useContractStore } from "@/stores";
 import type { ContractConnection, ContractLoadStatus } from "@/types";
 
 export function ContractExplorerPanel() {
+  const [manualDialogOpen, setManualDialogOpen] = useState(false);
   const activeContract = useContractStore((state) => state.activeContract);
   const status = useContractStore((state) => state.status);
   const error = useContractStore((state) => state.error);
@@ -24,7 +28,7 @@ export function ContractExplorerPanel() {
       }}
     >
       <div className="space-y-4">
-        <ContractConnectionForm />
+        <ContractConnectionForm onManualUpload={() => setManualDialogOpen(true)} />
         {activeContract ? (
           <ActiveContractCard
             contract={activeContract}
@@ -40,6 +44,10 @@ export function ContractExplorerPanel() {
           />
         )}
       </div>
+      <ManualInterfaceDialog
+        open={manualDialogOpen}
+        onOpenChange={setManualDialogOpen}
+      />
     </PanelContainer>
   );
 }

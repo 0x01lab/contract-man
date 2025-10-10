@@ -12,9 +12,9 @@ export function FunctionSummaryCard({
   return (
     <div className="rounded-lg border border-border/70 bg-background/70 p-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold">函数总览</p>
+        <p className="text-sm font-semibold">Function overview</p>
         <span className="text-xs text-muted-foreground">
-          共 {total} 个函数
+          {total} total function{total === 1 ? "" : "s"}
         </span>
       </div>
       <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
@@ -22,7 +22,7 @@ export function FunctionSummaryCard({
         <SummaryBadge label="Write" value={writeCount} tone="amber" />
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
-        功能面板即将支持函数筛选、参数生成与调用执行。敬请期待。
+        Function lists, parameter builders, and execution controls are on the way.
       </p>
     </div>
   );

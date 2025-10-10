@@ -13,6 +13,7 @@ type ContractState = {
   status: ContractLoadStatus;
   error?: string;
   interfacePayload?: ContractInterfacePayload;
+  selectedFunctionSignature?: string;
   setActiveContract: (contract: ContractConnection) => void;
   updateInterface: (summary: ContractInterfaceSummary) => void;
   setStatus: (status: ContractLoadStatus) => void;
@@ -20,12 +21,17 @@ type ContractState = {
   clearActiveContract: () => void;
   fetchActiveContractInterface: (options?: { apiKey?: string }) => Promise<ContractInterfaceSummary | undefined>;
   applyManualInterface: (payload: ContractInterfacePayload) => void;
+  selectFunction: (signature: string) => void;
 };
 
-const initialState: Pick<ContractState, "status" | "error" | "interfacePayload"> = {
+const initialState: Pick<
+  ContractState,
+  "status" | "error" | "interfacePayload" | "selectedFunctionSignature"
+> = {
   status: "idle",
   error: undefined,
   interfacePayload: undefined,
+  selectedFunctionSignature: undefined,
 };
 
 export const useContractStore = create<ContractState>((set, get) => ({
@@ -40,6 +46,7 @@ export const useContractStore = create<ContractState>((set, get) => ({
       status: "fetching",
       error: undefined,
       interfacePayload: undefined,
+      selectedFunctionSignature: undefined,
     }),
   updateInterface: (summary) =>
     set((state) => {
@@ -102,6 +109,7 @@ export const useContractStore = create<ContractState>((set, get) => ({
           },
           status: "ready",
           error: undefined,
+          selectedFunctionSignature: undefined,
         };
       });
       return result.summary;
@@ -140,7 +148,14 @@ export const useContractStore = create<ContractState>((set, get) => ({
         interfacePayload: payload,
         status: "ready",
         error: undefined,
+        selectedFunctionSignature: undefined,
       };
     });
   },
+  selectFunction: (signature) =>
+    set((state) => ({
+      ...state,
+      selectedFunctionSignature:
+        state.selectedFunctionSignature === signature ? undefined : signature,
+    })),
 }));
